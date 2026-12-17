@@ -248,7 +248,6 @@ COMPANY_DOMAINS = {
     "Flexport": "flexport.com",
     "Braze": "braze.com",
     "Extend": "paywithextend.com",
-    "Ocrolus": "ocrolus.com",
     "Metronome": "metronome.com",
     "The Virtus Solution": "thevirtussolution.com",
 
@@ -359,7 +358,6 @@ COMPANY_DOMAINS = {
     "Bertram Capital": "bertramcapital.com",
     "Galvanize": "galvanize.com",
     "Focus Financial Partners": "focusfinancialpartners.com",
-    "Monticello Asset Management": "monticelloam.com",
     "The Brattle Group": "brattle.com",
     "BGBx Consulting": "bgbx.com",
     "AMEND Consulting": "amendllc.com",
