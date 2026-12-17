@@ -6,7 +6,7 @@ import streamlit as st
 import pandas as pd
 from datetime import datetime, timezone
 
-from collect_jobs import collect_all_jobs
+from collect_jobs import collect_all_jobs, BASE_DIR as JOBS_BASE_DIR
 
 from classify_jobs import (
     classify_employment_type_with_description,
@@ -452,8 +452,14 @@ def render_company_logo(company):
 # LIVE JOB DATA
 # ----------------------------------------
 
+def companies_file_version():
+    # Changes whenever companies.csv is edited, so the cache below
+    # refetches instead of showing stale results/errors.
+    return (JOBS_BASE_DIR / "companies.csv").stat().st_mtime
+
+
 @st.cache_data(ttl=21600, show_spinner=False)
-def load_live_jobs():
+def load_live_jobs(companies_version):
     jobs, errors = collect_all_jobs()
     last_updated = datetime.now(timezone.utc)
 
@@ -530,7 +536,7 @@ with explore_tab:
     try:
 
         with st.spinner("Loading job opportunities..."):
-            jobs_df, collection_errors, last_updated = load_live_jobs()
+            jobs_df, collection_errors, last_updated = load_live_jobs(companies_file_version())
 
         if collection_errors:
             st.warning(
@@ -935,7 +941,7 @@ with matches_tab:
             with st.spinner("Finding your best job matches..."):
 
                 # Load live jobs using existing cache
-                jobs_df, errors, last_updated = load_live_jobs()
+                jobs_df, errors, last_updated = load_live_jobs(companies_file_version())
 
                 # Use cached job classifications
                 jobs_df = classify_all_jobs(jobs_df)
